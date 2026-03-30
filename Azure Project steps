@@ -1,0 +1,32 @@
+# Azure VM Hands-On Lab
+Entry-level project deploying a secure Linux VM web server on Azure. Demonstrates IaaS basics: VM creation, networking, SSH access, app deployment.
+
+## Architecture
+- Ubuntu VM (Standard_B1s, East US)
+- Public IP + NSG (SSH:22, HTTP:80)
+- Nginx web server
+
+![VM Creation](screenshots/vm-create.png)
+![Nginx Running](screenshots/nginx-home.png)
+
+## Setup Steps
+1. Azure Portal > Create Resource > Virtual Machine.
+2. Basics: Ubuntu 22.04, B1s size, admin user + SSH key.
+3. Networking: Public IP, NSG inbound SSH/HTTP.
+4. Connect: `ssh user@public-ip`
+5. Install: `sudo apt update && sudo apt install nginx`
+6. Customize: Edit /var/www/html/index.nginx-debian.html
+7. Test: Browser to http://public-ip
+
+## Cost Control
+- Stop VM when idle.
+- Delete after demo.
+
+Azure cost: ~$0.01/hour (B1s) [web:7].
+
+
+ 
+
+ 
+
+ 
